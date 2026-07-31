@@ -1,14 +1,12 @@
 import axios from "axios";
 import { LOCAL_STORAGE_KEYS } from "../constants";
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://e-shop-web.onrender.com/api";
 
 const api = axios.create({
   baseURL: BASE_URL,
-  withCredentials: true,
   timeout: 60000, // tolerates Render free-tier cold starts
 });
-
 
 // ---------------- Request Interceptor: attach JWT ----------------
 api.interceptors.request.use(

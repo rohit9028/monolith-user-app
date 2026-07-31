@@ -16,7 +16,8 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
     !clientId || clientId.includes("your_google_client_id");
 
   const handleSuccess = async (credentialResponse) => {
-    if (!credentialResponse?.credential) {
+    const token = credentialResponse?.credential;
+    if (!token) {
       toast.error("Google authentication failed. No token received.");
       return;
     }
@@ -24,14 +25,15 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
     setLoading(true);
     try {
       const result = await googleLogin({
-        credential: credentialResponse.credential,
+        credential: token,
+        idToken: token,
       });
 
       if (result.meta.requestStatus === "fulfilled") {
         toast.success("Signed in with Google successfully!");
         navigate(location.state?.from?.pathname || "/");
       } else {
-        toast.error(result.payload || "Google sign in failed");
+        toast.error(result.payload || "Google authentication failed on server");
       }
     } catch (err) {
       toast.error(err?.message || "Google sign in error");
@@ -41,23 +43,23 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
   };
 
   const handleError = () => {
-    toast.error("Google sign in was cancelled or failed");
+    toast.error("Google login failed. Ensure domain is allowed in Google Cloud Console.");
   };
 
   const handlePlaceholderClick = () => {
     toast.error(
-      "Google Client ID is not configured yet. Please set VITE_GOOGLE_CLIENT_ID in your .env file."
+      "Google Client ID is not configured yet. Set VITE_GOOGLE_CLIENT_ID in .env file."
     );
   };
 
   return (
     <div className="w-full my-4">
       <div className="relative flex py-2 items-center">
-        <div className="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
-        <span className="flex-shrink mx-4 text-xs uppercase tracking-wider text-muted font-medium">
+        <div className="flex-grow border-t border-slate-700"></div>
+        <span className="flex-shrink mx-4 text-xs uppercase tracking-wider text-slate-400 font-medium">
           Or
         </span>
-        <div className="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+        <div className="flex-grow border-t border-slate-700"></div>
       </div>
 
       <div className="mt-3 flex justify-center w-full">
@@ -65,7 +67,7 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
           <button
             type="button"
             onClick={handlePlaceholderClick}
-            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm bg-white dark:bg-gray-800 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition duration-150 ease-in-out cursor-pointer"
+            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 border border-white/10 rounded-xl shadow-sm bg-[#121326] text-sm font-semibold text-slate-200 hover:bg-white/5 transition duration-150 ease-in-out cursor-pointer"
           >
             <FcGoogle className="text-xl flex-shrink-0" />
             <span>{buttonText}</span>
@@ -73,8 +75,8 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
         ) : (
           <div className="w-full flex justify-center relative">
             {loading && (
-              <div className="absolute inset-0 bg-white/70 dark:bg-gray-800/70 z-10 flex items-center justify-center rounded-lg">
-                <span className="text-xs font-semibold text-accent animate-pulse">
+              <div className="absolute inset-0 bg-[#121326]/90 z-10 flex items-center justify-center rounded-xl">
+                <span className="text-xs font-semibold text-[#ec4899] animate-pulse">
                   Verifying with Google...
                 </span>
               </div>
@@ -84,8 +86,8 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
                 onSuccess={handleSuccess}
                 onError={handleError}
                 useOneTap={false}
-                theme="outline"
-                shape="rectangular"
+                theme="filled_blue"
+                shape="pill"
                 size="large"
                 width="100%"
                 text="continue_with"
