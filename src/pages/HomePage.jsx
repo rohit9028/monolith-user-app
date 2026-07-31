@@ -152,8 +152,8 @@ const HomePage = () => {
   return (
     <div className="space-y-6 pb-8 text-white">
       <SEO
-        title="FlashDeal - Big Deals. Bigger Savings."
-        description="Exclusive mobile & web flash deals, high discounts, fast delivery on electronics, fashion, and lifestyle items."
+        title="Monolith - Big Deals. Bigger Savings."
+        description="Exclusive mobile & web deals, high discounts, fast delivery on electronics, fashion, and lifestyle items."
       />
 
       {/* ── 1. Hero Midnight Sale Banner ── */}

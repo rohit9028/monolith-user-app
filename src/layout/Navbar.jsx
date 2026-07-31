@@ -56,17 +56,17 @@ const Navbar = () => {
               <Menu className="w-6 h-6 stroke-2" />
             </button>
 
-            {/* FlashDeal Logo */}
+            {/* Monolith Logo */}
             <Link to="/" className="flex items-center gap-2 group">
               {logoUrl ? (
-                <img src={logoUrl} alt="FlashDeal" className="h-8 w-auto object-contain" />
+                <img src={logoUrl} alt="Monolith" className="h-8 w-auto object-contain" />
               ) : (
                 <div className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-600 via-pink-500 to-rose-400 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.5)] group-hover:scale-105 transition-transform">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 via-pink-500 to-rose-400 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.5)] group-hover:scale-105 transition-transform">
                     <Zap className="w-5 h-5 text-white fill-white stroke-none" />
                   </div>
                   <span className="text-xl sm:text-2xl font-black tracking-tight font-display text-white">
-                    Flash<span className="text-[#ec4899]">Deal</span>
+                    Mono<span className="text-[#ec4899]">lith</span>
                   </span>
                 </div>
               )}
@@ -192,7 +192,7 @@ const Navbar = () => {
       </header>
 
       {/* Mobile Menu Drawer */}
-      <Drawer isOpen={isMobileDrawerOpen} onClose={() => dispatch(closeMobileDrawer())} title="FlashDeal" side="left">
+      <Drawer isOpen={isMobileDrawerOpen} onClose={() => dispatch(closeMobileDrawer())} title="Monolith" side="left">
         <nav className="flex flex-col p-4 space-y-2">
           {NAV_LINKS.map((link) => (
             <NavLink

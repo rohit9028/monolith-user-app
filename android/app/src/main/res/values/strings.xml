@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">FlashDeal</string>
-    <string name="title_activity_main">FlashDeal</string>
+    <string name="app_name">Monolith</string>
+    <string name="title_activity_main">Monolith</string>
     <string name="package_name">com.flashdeal.userapp</string>
     <string name="custom_url_scheme">com.flashdeal.userapp</string>
 </resources>

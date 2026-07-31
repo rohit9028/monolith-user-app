@@ -11,9 +11,10 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
   const location = useLocation();
   const [loading, setLoading] = useState(false);
 
-  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
-  const isPlaceholderKey =
-    !clientId || clientId.includes("your_google_client_id");
+  const clientId =
+    import.meta.env.VITE_GOOGLE_CLIENT_ID || "147589284263-ka3ccnags5tl0u76vhonu1489ocersda.apps.googleusercontent.com";
+  
+  const isPlaceholderKey = !clientId || clientId.includes("your_google_client_id");
 
   const handleSuccess = async (credentialResponse) => {
     const token = credentialResponse?.credential;
@@ -43,13 +44,7 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
   };
 
   const handleError = () => {
-    toast.error("Google login failed. Ensure domain is allowed in Google Cloud Console.");
-  };
-
-  const handlePlaceholderClick = () => {
-    toast.error(
-      "Google Client ID is not configured yet. Set VITE_GOOGLE_CLIENT_ID in .env file."
-    );
+    toast.error("Google login cancelled or origin not authorized.");
   };
 
   return (
@@ -66,7 +61,7 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
         {isPlaceholderKey ? (
           <button
             type="button"
-            onClick={handlePlaceholderClick}
+            onClick={() => toast.error("Google login disabled: Client ID missing.")}
             className="w-full flex items-center justify-center gap-3 px-4 py-2.5 border border-white/10 rounded-xl shadow-sm bg-[#121326] text-sm font-semibold text-slate-200 hover:bg-white/5 transition duration-150 ease-in-out cursor-pointer"
           >
             <FcGoogle className="text-xl flex-shrink-0" />

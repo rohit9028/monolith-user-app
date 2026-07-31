@@ -8,7 +8,7 @@ import { store } from "./redux/store.js";
 import "./index.css";
 
 const googleClientId =
-  import.meta.env.VITE_GOOGLE_CLIENT_ID || "your_google_client_id.apps.googleusercontent.com";
+  import.meta.env.VITE_GOOGLE_CLIENT_ID || "147589284263-ka3ccnags5tl0u76vhonu1489ocersda.apps.googleusercontent.com";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

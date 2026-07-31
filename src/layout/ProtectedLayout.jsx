@@ -4,7 +4,6 @@ import Footer from "./Footer";
 import BottomNav from "./BottomNav";
 import AnnouncementBar from "./AnnouncementBar";
 import QuickViewModal from "../components/product/QuickViewModal";
-import AiChatbot from "../components/common/AiChatbot";
 
 const ProtectedLayout = () => {
   return (
@@ -19,7 +18,6 @@ const ProtectedLayout = () => {
       <Footer />
       <BottomNav />
       <QuickViewModal />
-      <AiChatbot />
     </div>
   );
 };

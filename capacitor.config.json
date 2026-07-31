@@ -1,6 +1,6 @@
 {
   "appId": "com.flashdeal.userapp",
-  "appName": "FlashDeal",
+  "appName": "Monolith",
   "webDir": "dist",
   "server": {
     "androidScheme": "https",

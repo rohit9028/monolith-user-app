@@ -5,7 +5,6 @@ import BottomNav from "./BottomNav";
 import AnnouncementBar from "./AnnouncementBar";
 import QuickViewModal from "../components/product/QuickViewModal";
 import CompareBar from "../components/compare/CompareBar";
-import AiChatbot from "../components/common/AiChatbot";
 import { useAuth } from "../hooks/useAuth";
 import { useSocket } from "../hooks/useSocket";
 
@@ -24,11 +23,8 @@ const PublicLayout = () => {
       <BottomNav />
       <QuickViewModal />
       <CompareBar />
-      <AiChatbot />
     </div>
   );
 };
 
 export default PublicLayout;
-
-
