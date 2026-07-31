@@ -1,0 +1,222 @@
+[
+  {
+    "name": "Ultra Wireless Noise-Canceling Headphones X1",
+    "price": 8999,
+    "discountPrice": 6999,
+    "stock": 45,
+    "sku": "AUD-HEAD-X101",
+    "categoryName": "Electronics",
+    "brandName": "Sony",
+    "description": "Premium over-ear wireless headphones with active noise cancellation, 40-hour battery life, and spatial audio support.",
+    "images": ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Smart Fitness Watch Ultra Edition 2",
+    "price": 14999,
+    "discountPrice": 12499,
+    "stock": 30,
+    "sku": "WTR-SMT-U202",
+    "categoryName": "Electronics",
+    "brandName": "Apple",
+    "description": "Advanced smartwatch featuring AMOLED Retina display, GPS tracking, blood oxygen monitor, and ECG sensors.",
+    "images": ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Ergonomic Mechanical Gaming Keyboard RGB",
+    "price": 4499,
+    "discountPrice": 3499,
+    "stock": 60,
+    "sku": "ACC-KEY-RGB303",
+    "categoryName": "Electronics",
+    "brandName": "Logitech",
+    "description": "Tactile mechanical switches with per-key customizable RGB backlighting and detachable braided USB-C cable.",
+    "images": ["https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Pro Wireless Precision Mouse G-Series",
+    "price": 2999,
+    "discountPrice": 2299,
+    "stock": 75,
+    "sku": "ACC-MOU-G404",
+    "categoryName": "Electronics",
+    "brandName": "Logitech",
+    "description": "Ultra-lightweight wireless mouse with 25,600 DPI HERO sensor and PTFE zero-additive feet.",
+    "images": ["https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Classic Vintage Leather Jacket - Dark Brown",
+    "price": 6999,
+    "discountPrice": 4999,
+    "stock": 25,
+    "sku": "CLO-JKT-BRN505",
+    "categoryName": "Fashion",
+    "brandName": "Zara",
+    "description": "Handcrafted 100% genuine lambskin leather jacket with soft viscose inner lining and brass YKK zippers.",
+    "images": ["https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Modern Minimalist Canvas Backpack 25L",
+    "price": 2499,
+    "discountPrice": 1899,
+    "stock": 80,
+    "sku": "BAG-BAC-CAN606",
+    "categoryName": "Fashion",
+    "brandName": "Herschel",
+    "description": "Water-resistant canvas daypack with padded 15.6-inch laptop compartment and magnetic buckle closures.",
+    "images": ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Urban Running Sports Sneakers - Air Boost",
+    "price": 5499,
+    "discountPrice": 4299,
+    "stock": 50,
+    "sku": "FTW-SNK-AIR707",
+    "categoryName": "Footwear",
+    "brandName": "Nike",
+    "description": "Breathable mesh sneakers with responsive foam cushioning and high-grip rubber outsole for marathon comfort.",
+    "images": ["https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Premium Polarized Aviator Sunglasses - Gold",
+    "price": 3299,
+    "discountPrice": 2499,
+    "stock": 40,
+    "sku": "ACC-SUN-GLD808",
+    "categoryName": "Fashion",
+    "brandName": "Ray-Ban",
+    "description": "100% UV400 protection polarized lenses mounted on lightweight titanium alloy frames with anti-reflective coating.",
+    "images": ["https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "4K Ultra HD Action Camera 60FPS",
+    "price": 11999,
+    "discountPrice": 9999,
+    "stock": 20,
+    "sku": "CAM-ACT-4K909",
+    "categoryName": "Electronics",
+    "brandName": "GoPro",
+    "description": "Waterproof up to 30 meters with dual screen display, electronic image stabilization, and voice control.",
+    "images": ["https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Portable Bluetooth Speaker Bass+ Pro",
+    "price": 3999,
+    "discountPrice": 2999,
+    "stock": 65,
+    "sku": "AUD-SPK-BAS1010",
+    "categoryName": "Electronics",
+    "brandName": "JBL",
+    "description": "IPX7 waterproof outdoor Bluetooth speaker delivering 360-degree punchy stereo sound and 12-hour playtime.",
+    "images": ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Stainless Steel Thermal Coffee Tumbler 500ml",
+    "price": 1499,
+    "discountPrice": 999,
+    "stock": 100,
+    "sku": "HOM-TUM-STL1111",
+    "categoryName": "Home & Kitchen",
+    "brandName": "Stanley",
+    "description": "Double-wall vacuum insulated flask keeping beverages hot for 12 hours or ice-cold for 24 hours.",
+    "images": ["https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Aromatherapy Essential Oil Diffuser Ultrasonic",
+    "price": 1999,
+    "discountPrice": 1499,
+    "stock": 55,
+    "sku": "HOM-DIF-ARO1212",
+    "categoryName": "Home & Kitchen",
+    "brandName": "Philips",
+    "description": "Quiet cool-mist humidifier with 7 LED mood lights and automatic shut-off safety feature for bedroom relaxation.",
+    "images": ["https://images.unsplash.com/photo-1602928321679-560b4139c908?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Ceramic Handcrafted Tea & Coffee Mug Set of 4",
+    "price": 1299,
+    "discountPrice": 899,
+    "stock": 70,
+    "sku": "HOM-MUG-CRM1313",
+    "categoryName": "Home & Kitchen",
+    "brandName": "Chumbak",
+    "description": "Microwave and dishwasher-safe matte finish earthenware ceramic mugs handcrafted by artisan potters.",
+    "images": ["https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Smart LED Desk Lamp with Wireless Charger",
+    "price": 2799,
+    "discountPrice": 1999,
+    "stock": 40,
+    "sku": "HOM-LMP-WIR1414",
+    "categoryName": "Home & Kitchen",
+    "brandName": "Mi",
+    "description": "Eye-caring dimmable desk lamp with integrated 10W fast wireless Qi charging pad and timer function.",
+    "images": ["https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Organic Herbal Green Tea Collection Box",
+    "price": 899,
+    "discountPrice": 699,
+    "stock": 120,
+    "sku": "GRO-TEA-ORG1515",
+    "categoryName": "Groceries",
+    "brandName": "Vahdam",
+    "description": "Assorted gourmet tea box containing Chamomile, Jasmine, Mint Green, and Earl Grey pyramid tea bags.",
+    "images": ["https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Luxury Chronograph Analog Mens Watch - Silver",
+    "price": 12999,
+    "discountPrice": 9999,
+    "stock": 18,
+    "sku": "WTR-CHR-SLV1616",
+    "categoryName": "Fashion",
+    "brandName": "Fossil",
+    "description": "Stainless steel chronograph watch featuring sapphire crystal glass, Japanese quartz movement, and 50m water resistance.",
+    "images": ["https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Professional Noise-Isolating Studio Microphone",
+    "price": 7999,
+    "discountPrice": 5999,
+    "stock": 32,
+    "sku": "AUD-MIC-STD1717",
+    "categoryName": "Electronics",
+    "brandName": "Audio-Technica",
+    "description": "Cardioid condenser studio microphone ideal for podcasting, streaming, and studio vocal recording.",
+    "images": ["https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Leather Bifold Slim Wallet with RFID Protection",
+    "price": 1499,
+    "discountPrice": 1099,
+    "stock": 90,
+    "sku": "ACC-WAL-RFID1818",
+    "categoryName": "Fashion",
+    "brandName": "Tommy Hilfiger",
+    "description": "Genuine top-grain leather slim wallet featuring built-in RFID blocking shield against digital theft.",
+    "images": ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Fast Dual-Port USB-C Wall Charger 65W GaN",
+    "price": 2199,
+    "discountPrice": 1699,
+    "stock": 85,
+    "sku": "ACC-CHG-GAN1919",
+    "categoryName": "Electronics",
+    "brandName": "Anker",
+    "description": "Compact Gallium Nitride (GaN) fast power adapter capable of charging laptops, tablets, and smartphones simultaneously.",
+    "images": ["https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=800&auto=format&fit=crop&q=80"]
+  },
+  {
+    "name": "Wireless Ergonomic Vertical Mouse Dual Mode",
+    "price": 2499,
+    "discountPrice": 1899,
+    "stock": 48,
+    "sku": "ACC-MOU-ERG2020",
+    "categoryName": "Electronics",
+    "brandName": "Anker",
+    "description": "Scientifically designed vertical ergonomic mouse reducing wrist strain with dual Bluetooth and 2.4G wireless connectivity.",
+    "images": ["https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=800&auto=format&fit=crop&q=80"]
+  }
+]

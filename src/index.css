@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+/* ── Light Mode Default Variables ── */
+:root {
+  --bg-main: #090a16;
+  --bg-card: #121326;
+  --bg-surface: #171833;
+  --color-text-main: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-accent: #ec4899;
+  --color-accent-glow: rgba(236, 72, 153, 0.4);
+  --header-bg: rgba(9, 10, 22, 0.95);
+  --input-bg: #121328;
+  --input-text: #f8fafc;
+  --input-border: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Dark Mode Overrides ── */
+html.dark, html {
+  --bg-main: #090a16;
+  --bg-card: #121326;
+  --bg-surface: #171833;
+  --color-text-main: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-accent: #ec4899;
+  --color-accent-glow: rgba(236, 72, 153, 0.4);
+  --header-bg: rgba(9, 10, 22, 0.92);
+  --input-bg: #121328;
+  --input-text: #f8fafc;
+  --input-border: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #090a16;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #090a16;
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse at 15% 10%, rgba(236, 72, 153, 0.12) 0%, transparent 45%),
+                      radial-gradient(ellipse at 85% 90%, rgba(139, 92, 246, 0.1) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--color-text-main);
+  }
+
+  ::selection {
+    background: rgba(236, 72, 153, 0.4);
+    color: #fff;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090a16;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(236, 72, 153, 0.4);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(236, 72, 153, 0.7);
+  }
+}
+
+@layer utilities {
+  .container-app {
+    @apply max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-semibold tracking-wide px-6 py-3 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    background: linear-gradient(135deg, #ec4899, #d946ef);
+    color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.35);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #db2777, #c026d3);
+    box-shadow: 0 0 30px rgba(236, 72, 153, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 font-semibold tracking-wide px-6 py-3 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    border: 1px solid rgba(236, 72, 153, 0.4);
+    color: #ec4899;
+    border-radius: 12px;
+    background: rgba(236, 72, 153, 0.08);
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: rgba(236, 72, 153, 0.18);
+    border-color: rgba(236, 72, 153, 0.7);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 font-medium transition-colors duration-200;
+    color: var(--color-text-muted);
+  }
+  .btn-ghost:hover {
+    color: #ec4899;
+  }
+
+  /* ── Inputs ── */
+  .input-field {
+    @apply w-full px-4 py-3 text-sm focus:outline-none transition-all duration-150;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    color: var(--input-text);
+  }
+  .input-field:focus {
+    border-color: rgba(236, 72, 153, 0.6);
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+  }
+
+  /* ── Typography ── */
+  .label-caps {
+    @apply text-xs font-semibold uppercase tracking-[0.15em];
+    color: var(--color-text-muted);
+  }
+
+  /* ── Glass card ── */
+  .glass-card {
+    background: #121326;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    backdrop-filter: blur(16px);
+  }
+}
+
+/* ── Custom Glows & Badges ── */
+.badge-discount {
+  background: #f43f5e;
+  color: white;
+  font-weight: 700;
+  font-size: 11px;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.btn-add-pink {
+  background: linear-gradient(135deg, #ec4899, #f43f5e);
+  color: white;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+  transition: all 0.2s ease;
+}
+.btn-add-pink:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.6);
+}
+
+/* ── Global Form Control Overrides ── */
+select, input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="password"], input[type="date"] {
+  background-color: var(--input-bg) !important;
+  color: var(--input-text) !important;
+  border-color: var(--input-border) !important;
+  border-radius: 12px;
+}
+
+select option {
+  background-color: #121328 !important;
+  color: #f8fafc !important;
+}
+
+/* ── Swiper dark theme overrides ── */
+.swiper-button-next,
+.swiper-button-prev {
+  background: rgba(18, 19, 38, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  width: 40px !important;
+  height: 40px !important;
+  color: #ec4899 !important;
+  backdrop-filter: blur(12px);
+  transition: all 0.2s !important;
+}
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 14px !important;
+  font-weight: 800 !important;
+}
+
