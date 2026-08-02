@@ -73,12 +73,12 @@ const RewardsPage = () => {
       <SettingsTabs />
 
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-ink flex items-center gap-3">
-            <FiAward className="text-ink" /> Rewards, Wallet & Membership
+          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-white flex items-center gap-3">
+            <FiAward className="text-pink-500" /> Rewards, Wallet & Membership
           </h1>
-          <p className="text-muted text-sm mt-1">
+          <p className="text-slate-400 text-sm mt-1">
             Track your wallet balance, reward points, VIP tier status, gift cards, and referral earnings.
           </p>
         </div>
@@ -87,7 +87,7 @@ const RewardsPage = () => {
       {loading ? (
         <div className="space-y-6">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-44 bg-paper border border-line animate-pulse" />
+            <div key={i} className="h-44 bg-[#121326] border border-white/10 rounded-2xl animate-pulse" />
           ))}
         </div>
       ) : (

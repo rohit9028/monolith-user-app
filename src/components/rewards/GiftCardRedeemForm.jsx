@@ -13,13 +13,13 @@ const GiftCardRedeemForm = ({ onRedeem, loading = false }) => {
   };
 
   return (
-    <div className="p-6 bg-white border border-line space-y-5 shadow-sm font-sans">
-      <div className="flex items-center gap-3 border-b border-line pb-4">
-        <FiGift className="text-ink text-xl shrink-0" />
+    <div className="p-6 bg-[#121326] border border-white/10 rounded-2xl space-y-5 shadow-xl font-sans">
+      <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+        <FiGift className="text-pink-500 text-xl shrink-0" />
         <div>
-          <h3 className="text-lg font-bold font-display tracking-tight text-ink">Redeem E-Gift Card / Voucher</h3>
-          <p className="text-xs text-muted mt-0.5">
-            Enter your gift card voucher code to add funds to your wallet instantly. (Try demo code: <span className="font-mono font-bold text-ink">GIFT1000</span>)
+          <h3 className="text-lg font-bold font-display tracking-tight text-white">Redeem E-Gift Card / Voucher</h3>
+          <p className="text-xs text-slate-400 mt-0.5">
+            Enter your gift card voucher code to add funds to your wallet instantly. (Try demo code: <span className="font-mono font-bold text-pink-400">GIFT1000</span>)
           </p>
         </div>
       </div>

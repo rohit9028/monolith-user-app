@@ -15,12 +15,12 @@ const ReferralCard = ({ referralData }) => {
   };
 
   return (
-    <div className="p-6 bg-white border border-line space-y-5 shadow-sm font-sans">
-      <div className="flex items-center gap-3 border-b border-line pb-4">
-        <FiUsers className="text-ink text-xl shrink-0" />
+    <div className="p-6 bg-[#121326] border border-white/10 rounded-2xl space-y-5 shadow-xl font-sans">
+      <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+        <FiUsers className="text-pink-500 text-xl shrink-0" />
         <div>
-          <h3 className="text-lg font-bold font-display tracking-tight text-ink">Referral & Invite Program</h3>
-          <p className="text-xs text-muted mt-0.5">
+          <h3 className="text-lg font-bold font-display tracking-tight text-white">Referral & Invite Program</h3>
+          <p className="text-xs text-slate-400 mt-0.5">
             Invite your friends to E-Shop. Earn ₹300 wallet credit for every successful signup and order!
           </p>
         </div>
@@ -28,14 +28,14 @@ const ReferralCard = ({ referralData }) => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Referral Code Box */}
-        <div className="p-4 bg-paper border border-line space-y-1 md:col-span-2">
-          <label className="label-caps block">Your Unique Referral Link</label>
+        <div className="p-4 bg-[#171833] border border-white/10 rounded-xl space-y-1 md:col-span-2">
+          <label className="label-caps block text-slate-400">Your Unique Referral Link</label>
           <div className="flex items-center gap-2 pt-1">
             <input
               type="text"
               readOnly
               value={link}
-              className="flex-1 bg-transparent text-xs font-mono text-ink focus:outline-none"
+              className="flex-1 bg-transparent text-xs font-mono text-white focus:outline-none"
             />
             <button
               type="button"
@@ -49,14 +49,14 @@ const ReferralCard = ({ referralData }) => {
         </div>
 
         {/* Stats Box */}
-        <div className="p-4 bg-paper border border-line flex items-center justify-between">
+        <div className="p-4 bg-[#171833] border border-white/10 rounded-xl flex items-center justify-between">
           <div>
-            <span className="label-caps block">Total Earnings</span>
-            <span className="text-lg font-bold font-display text-ink">{formatCurrency(referralData?.referralEarnings || 300)}</span>
+            <span className="label-caps block text-slate-400">Total Earnings</span>
+            <span className="text-lg font-bold font-display text-white">{formatCurrency(referralData?.referralEarnings || 300)}</span>
           </div>
           <div className="text-right">
-            <span className="label-caps block">Invites</span>
-            <span className="text-sm font-bold text-ink">{referralData?.successfulReferrals || 3} Friends</span>
+            <span className="label-caps block text-slate-400">Invites</span>
+            <span className="text-sm font-bold text-white">{referralData?.successfulReferrals || 3} Friends</span>
           </div>
         </div>
       </div>

@@ -119,12 +119,12 @@ const OrderPreferencesPage = () => {
       <SettingsTabs />
 
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-ink flex items-center gap-3">
-            <FiShoppingBag className="text-ink" /> Order & Wishlist Preferences
+          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-white flex items-center gap-3">
+            <FiShoppingBag className="text-pink-500" /> Order & Wishlist Preferences
           </h1>
-          <p className="text-muted text-sm mt-1">
+          <p className="text-slate-400 text-sm mt-1">
             Customize default delivery time slots, eco-packaging, GST invoice details, and wishlist behavior.
           </p>
         </div>
@@ -143,7 +143,7 @@ const OrderPreferencesPage = () => {
       {loading ? (
         <div className="space-y-6">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-44 bg-paper border border-line animate-pulse" />
+            <div key={i} className="h-44 bg-[#121326] border border-white/10 rounded-2xl animate-pulse" />
           ))}
         </div>
       ) : (
@@ -156,7 +156,7 @@ const OrderPreferencesPage = () => {
           >
             <div className="space-y-5">
               <div>
-                <label className="label-caps block mb-2">
+                <label className="label-caps block text-slate-400 mb-2">
                   Delivery Urgency
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -171,21 +171,21 @@ const OrderPreferencesPage = () => {
                       onClick={() =>
                         setOrderForm((prev) => ({ ...prev, preferredDeliverySpeed: speed.id }))
                       }
-                      className={`p-3.5 border text-left transition-all ${
+                      className={`p-3.5 border rounded-xl text-left transition-all ${
                         orderForm.preferredDeliverySpeed === speed.id
-                          ? "bg-ink text-white border-ink shadow-md"
-                          : "bg-paper border-line text-ink hover:border-ink/40"
+                          ? "bg-pink-600 text-white border-pink-500 shadow-md"
+                          : "bg-[#171833] border-white/10 text-slate-300 hover:border-pink-500/40"
                       }`}
                     >
                       <span className="text-xs font-bold block">{speed.label}</span>
-                      <span className={`text-[10px] block mt-0.5 ${orderForm.preferredDeliverySpeed === speed.id ? "text-slate-300" : "text-muted"}`}>{speed.desc}</span>
+                      <span className={`text-[10px] block mt-0.5 ${orderForm.preferredDeliverySpeed === speed.id ? "text-slate-200" : "text-slate-400"}`}>{speed.desc}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
               <div>
-                <label className="label-caps block mb-2">
+                <label className="label-caps block text-slate-400 mb-2">
                   Preferred Delivery Window Slot
                 </label>
                 <TimeSlotSelector
@@ -231,7 +231,7 @@ const OrderPreferencesPage = () => {
               </div>
 
               <div>
-                <label className="label-caps block mb-1.5">
+                <label className="label-caps block text-slate-400 mb-1.5">
                   Saved Driver Instructions
                 </label>
                 <textarea
@@ -267,7 +267,7 @@ const OrderPreferencesPage = () => {
           >
             <div className="space-y-4">
               <div>
-                <label className="label-caps block mb-2">
+                <label className="label-caps block text-slate-400 mb-2">
                   Preferred Refund Payout Destination
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -285,14 +285,14 @@ const OrderPreferencesPage = () => {
                           returnPref: { ...prev.returnPref, preferredRefundMethod: method.id },
                         }))
                       }
-                      className={`p-3.5 border text-left transition-all ${
+                      className={`p-3.5 border rounded-xl text-left transition-all ${
                         orderForm.returnPref.preferredRefundMethod === method.id
-                          ? "bg-ink text-white border-ink shadow-md"
-                          : "bg-paper border-line text-ink hover:border-ink/40"
+                          ? "bg-pink-600 text-white border-pink-500 shadow-md"
+                          : "bg-[#171833] border-white/10 text-slate-300 hover:border-pink-500/40"
                       }`}
                     >
                       <span className="text-xs font-bold block">{method.label}</span>
-                      <span className={`text-[10px] block mt-0.5 ${orderForm.returnPref.preferredRefundMethod === method.id ? "text-slate-300" : "text-muted"}`}>{method.desc}</span>
+                      <span className={`text-[10px] block mt-0.5 ${orderForm.returnPref.preferredRefundMethod === method.id ? "text-slate-200" : "text-slate-400"}`}>{method.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -308,7 +308,7 @@ const OrderPreferencesPage = () => {
           >
             <div className="space-y-4">
               <div>
-                <label className="label-caps block mb-2">
+                <label className="label-caps block text-slate-400 mb-2">
                   Wishlist Privacy
                 </label>
                 <div className="grid grid-cols-2 gap-3 max-w-md">
@@ -320,14 +320,14 @@ const OrderPreferencesPage = () => {
                       key={p.id}
                       type="button"
                       onClick={() => setWishlistForm((prev) => ({ ...prev, privacy: p.id }))}
-                      className={`p-3.5 border text-left transition-all ${
+                      className={`p-3.5 border rounded-xl text-left transition-all ${
                         wishlistForm.privacy === p.id
-                          ? "bg-ink text-white border-ink shadow-md"
-                          : "bg-paper border-line text-ink hover:border-ink/40"
+                          ? "bg-pink-600 text-white border-pink-500 shadow-md"
+                          : "bg-[#171833] border-white/10 text-slate-300 hover:border-pink-500/40"
                       }`}
                     >
                       <span className="text-xs font-bold block">{p.label}</span>
-                      <span className={`text-[10px] block mt-0.5 ${wishlistForm.privacy === p.id ? "text-slate-300" : "text-muted"}`}>{p.desc}</span>
+                      <span className={`text-[10px] block mt-0.5 ${wishlistForm.privacy === p.id ? "text-slate-200" : "text-slate-400"}`}>{p.desc}</span>
                     </button>
                   ))}
                 </div>

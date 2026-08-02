@@ -105,12 +105,12 @@ const PrivacyPage = () => {
       <SettingsTabs />
 
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-ink flex items-center gap-3">
-            <FiLock className="text-ink" /> Privacy & Data Management
+          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-white flex items-center gap-3">
+            <FiLock className="text-pink-500" /> Privacy & Data Management
           </h1>
-          <p className="text-muted text-sm mt-1">
+          <p className="text-slate-400 text-sm mt-1">
             Manage your personal data, privacy preferences, GDPR data exports, and activity logs.
           </p>
         </div>
@@ -129,7 +129,7 @@ const PrivacyPage = () => {
       {loading ? (
         <div className="space-y-6">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-44 bg-paper border border-line animate-pulse" />
+            <div key={i} className="h-44 bg-[#121326] border border-white/10 rounded-2xl animate-pulse" />
           ))}
         </div>
       ) : (
@@ -142,7 +142,7 @@ const PrivacyPage = () => {
           >
             <div className="space-y-5">
               <div>
-                <label className="label-caps block mb-2">
+                <label className="label-caps block text-slate-400 mb-2">
                   Profile Visibility
                 </label>
                 <div className="grid grid-cols-2 gap-3 max-w-md">
@@ -154,14 +154,14 @@ const PrivacyPage = () => {
                       key={v.id}
                       type="button"
                       onClick={() => setFormState((prev) => ({ ...prev, profileVisibility: v.id }))}
-                      className={`p-3.5 border text-left transition-all ${
+                      className={`p-3.5 border rounded-xl text-left transition-all ${
                         formState.profileVisibility === v.id
-                          ? "bg-ink text-white border-ink shadow-md"
-                          : "bg-paper border-line text-ink hover:border-ink/40"
+                          ? "bg-pink-600 text-white border-pink-500 shadow-md"
+                          : "bg-[#171833] border-white/10 text-slate-300 hover:border-pink-500/40"
                       }`}
                     >
                       <span className="text-xs font-bold block">{v.label}</span>
-                      <span className={`text-[10px] block mt-0.5 ${formState.profileVisibility === v.id ? "text-slate-300" : "text-muted"}`}>{v.desc}</span>
+                      <span className={`text-[10px] block mt-0.5 ${formState.profileVisibility === v.id ? "text-slate-200" : "text-slate-400"}`}>{v.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -207,10 +207,10 @@ const PrivacyPage = () => {
             icon={FiDownload}
             description="Export a complete machine-readable JSON copy of all data linked to your account."
           >
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 bg-paper border border-line">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 bg-[#171833] border border-white/10 rounded-xl">
               <div className="space-y-1">
-                <h4 className="text-xs font-bold text-ink">Full User Data Package</h4>
-                <p className="text-[11px] text-muted">
+                <h4 className="text-xs font-bold text-white">Full User Data Package</h4>
+                <p className="text-[11px] text-slate-400">
                   Includes profile metadata, saved addresses, complete order history, wishlist items, payment methods, and product reviews.
                 </p>
               </div>
@@ -234,10 +234,10 @@ const PrivacyPage = () => {
             description="Clear cached search queries, browsing logs, and recently viewed products."
           >
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-4 bg-paper border border-line space-y-3 flex flex-col justify-between">
+              <div className="p-4 bg-[#171833] border border-white/10 rounded-xl space-y-3 flex flex-col justify-between">
                 <div>
-                  <h4 className="text-xs font-bold text-ink">Search History</h4>
-                  <p className="text-[11px] text-muted mt-1">Clear past search query suggestions.</p>
+                  <h4 className="text-xs font-bold text-white">Search History</h4>
+                  <p className="text-[11px] text-slate-400 mt-1">Clear past search query suggestions.</p>
                 </div>
                 <button
                   type="button"
@@ -248,10 +248,10 @@ const PrivacyPage = () => {
                 </button>
               </div>
 
-              <div className="p-4 bg-paper border border-line space-y-3 flex flex-col justify-between">
+              <div className="p-4 bg-[#171833] border border-white/10 rounded-xl space-y-3 flex flex-col justify-between">
                 <div>
-                  <h4 className="text-xs font-bold text-ink">Browsing History</h4>
-                  <p className="text-[11px] text-muted mt-1">Clear visited product category pages.</p>
+                  <h4 className="text-xs font-bold text-white">Browsing History</h4>
+                  <p className="text-[11px] text-slate-400 mt-1">Clear visited product category pages.</p>
                 </div>
                 <button
                   type="button"
@@ -262,10 +262,10 @@ const PrivacyPage = () => {
                 </button>
               </div>
 
-              <div className="p-4 bg-paper border border-line space-y-3 flex flex-col justify-between">
+              <div className="p-4 bg-[#171833] border border-white/10 rounded-xl space-y-3 flex flex-col justify-between">
                 <div>
-                  <h4 className="text-xs font-bold text-ink">Recently Viewed</h4>
-                  <p className="text-[11px] text-muted mt-1">Clear recently viewed product items.</p>
+                  <h4 className="text-xs font-bold text-white">Recently Viewed</h4>
+                  <p className="text-[11px] text-slate-400 mt-1">Clear recently viewed product items.</p>
                 </div>
                 <button
                   type="button"
@@ -303,10 +303,10 @@ const PrivacyPage = () => {
                 <a
                   key={p.title}
                   href={p.url}
-                  className="p-3 bg-paper border border-line hover:border-ink text-xs font-semibold text-ink flex items-center justify-between transition-colors"
+                  className="p-3 bg-[#171833] border border-white/10 rounded-xl hover:border-pink-500/50 text-xs font-semibold text-white flex items-center justify-between transition-colors"
                 >
                   <span>{p.title}</span>
-                  <FiExternalLink size={12} className="text-muted" />
+                  <FiExternalLink size={12} className="text-slate-400" />
                 </a>
               ))}
             </div>

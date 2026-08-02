@@ -71,12 +71,12 @@ const PaymentMethodsPage = () => {
       <SettingsTabs />
 
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-ink flex items-center gap-3">
-            <FiCreditCard className="text-ink" /> Saved Payment Methods
+          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-white flex items-center gap-3">
+            <FiCreditCard className="text-pink-500" /> Saved Payment Methods
           </h1>
-          <p className="text-muted text-sm mt-1">
+          <p className="text-slate-400 text-sm mt-1">
             Manage your tokenized credit/debit cards and UPI IDs for instant checkout.
           </p>
         </div>
@@ -92,15 +92,15 @@ const PaymentMethodsPage = () => {
       </div>
 
       {/* Security Info Banner */}
-      <div className="p-4 bg-paper border border-line flex items-center gap-3 shadow-sm">
-        <div className="p-2.5 bg-ink text-white shrink-0">
+      <div className="p-4 bg-[#121326] border border-white/10 rounded-2xl flex items-center gap-3 shadow-xl">
+        <div className="p-2.5 bg-pink-500/20 text-pink-400 rounded-xl border border-pink-500/30 shrink-0">
           <FiShield size={20} />
         </div>
         <div>
-          <h4 className="text-xs font-bold text-ink flex items-center gap-1">
-            <FiLock size={12} className="text-ink" /> 100% PCI-DSS Bank Grade Encryption
+          <h4 className="text-xs font-bold text-white flex items-center gap-1">
+            <FiLock size={12} className="text-pink-500" /> 100% PCI-DSS Bank Grade Encryption
           </h4>
-          <p className="text-[11px] text-muted mt-0.5">
+          <p className="text-[11px] text-slate-400 mt-0.5">
             Your full card numbers and CVV codes are NEVER stored on our servers. Transactions are processed securely via Razorpay tokenization.
           </p>
         </div>
@@ -108,12 +108,12 @@ const PaymentMethodsPage = () => {
 
       {/* Section 1: Saved Payment Methods Grid */}
       <div className="space-y-4">
-        <h3 className="text-lg font-bold font-display text-ink tracking-tight">Your Saved Cards & UPI Accounts</h3>
+        <h3 className="text-lg font-bold font-display text-white tracking-tight">Your Saved Cards & UPI Accounts</h3>
 
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-44 bg-paper border border-line animate-pulse" />
+              <div key={i} className="h-44 bg-[#121326] border border-white/10 rounded-2xl animate-pulse" />
             ))}
           </div>
         ) : paymentMethods.length === 0 ? (

@@ -6,28 +6,28 @@ const PaymentCard = ({ method, onSetDefault, onDelete }) => {
 
   return (
     <div
-      className={`relative border p-5 transition-all duration-200 shadow-sm font-sans ${
+      className={`relative border rounded-2xl p-5 transition-all duration-200 shadow-xl font-sans bg-[#121326] ${
         isDefault
-          ? "border-2 border-ink bg-white"
-          : "border border-line bg-white hover:border-ink/40"
+          ? "border-2 border-pink-500 shadow-[0_0_15px_rgba(236,72,153,0.3)]"
+          : "border-white/10 hover:border-pink-500/50"
       }`}
     >
       {/* Header Badge */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           {isCard ? (
-            <span className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold bg-paper border border-line text-ink">
-              <FiCreditCard size={14} /> {method.cardBrand || "Credit/Debit Card"}
+            <span className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold bg-[#171833] border border-white/10 text-white rounded-lg">
+              <FiCreditCard size={14} className="text-pink-500" /> {method.cardBrand || "Credit/Debit Card"}
             </span>
           ) : (
-            <span className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+            <span className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-lg">
               <FiSmartphone size={14} /> UPI Payment
             </span>
           )}
         </div>
 
         {isDefault && (
-          <span className="flex items-center gap-1 text-[10px] uppercase font-bold bg-ink text-white px-2.5 py-0.5 tracking-wider">
+          <span className="flex items-center gap-1 text-[10px] uppercase font-bold bg-gradient-to-r from-pink-500 to-purple-600 text-white px-2.5 py-0.5 rounded-md tracking-wider">
             <FiStar size={11} /> Default Method
           </span>
         )}
@@ -36,17 +36,17 @@ const PaymentCard = ({ method, onSetDefault, onDelete }) => {
       {/* Card Body */}
       {isCard ? (
         <div className="space-y-3">
-          <div className="font-mono text-lg font-bold tracking-widest text-ink">
+          <div className="font-mono text-lg font-bold tracking-widest text-white">
             •••• •••• •••• {method.last4 || "4242"}
           </div>
-          <div className="flex justify-between items-end text-xs text-muted border-t border-line pt-3">
+          <div className="flex justify-between items-end text-xs text-slate-400 border-t border-white/10 pt-3">
             <div>
-              <span className="label-caps block">Cardholder Name</span>
-              <span className="font-bold text-ink">{method.cardHolderName || "Valued Customer"}</span>
+              <span className="label-caps block text-slate-400">Cardholder Name</span>
+              <span className="font-bold text-white">{method.cardHolderName || "Valued Customer"}</span>
             </div>
             <div className="text-right">
-              <span className="label-caps block">Expires</span>
-              <span className="font-bold text-ink">
+              <span className="label-caps block text-slate-400">Expires</span>
+              <span className="font-bold text-white">
                 {method.expiryMonth || "12"}/{method.expiryYear?.slice(-2) || "28"}
               </span>
             </div>
@@ -54,10 +54,10 @@ const PaymentCard = ({ method, onSetDefault, onDelete }) => {
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="font-mono text-base font-bold text-ink bg-paper px-3 py-2 border border-line inline-block">
+          <div className="font-mono text-base font-bold text-white bg-[#171833] px-3 py-2 border border-white/10 rounded-xl inline-block">
             {method.upiId || "user@upi"}
           </div>
-          <p className="text-xs text-muted">Verified Virtual Payment Address (VPA)</p>
+          <p className="text-xs text-slate-400">Verified Virtual Payment Address (VPA)</p>
         </div>
       )}
 
