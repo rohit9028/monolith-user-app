@@ -83,32 +83,15 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
               </div>
             )}
             
-            <div className="w-full relative rounded-xl overflow-hidden">
-              {/* Visually Stunning Custom Button (Guaranteed 100% visible on all devices) */}
-              <button
-                type="button"
-                onClick={() => triggerCustomLogin()}
-                disabled={loading}
-                className="w-full flex items-center justify-center gap-3 px-4 py-3.5 border border-white/10 rounded-xl shadow-lg bg-[#121326] hover:bg-white/10 text-sm font-semibold text-white transition-all duration-150 active:scale-[0.99] cursor-pointer"
-              >
-                <FcGoogle className="text-xl flex-shrink-0" />
-                <span>{buttonText}</span>
-              </button>
-
-              {/* GSI Component Overlay */}
-              <div className="absolute inset-0 opacity-0.01 z-10 flex justify-center items-center pointer-events-auto overflow-hidden">
-                <GoogleLogin
-                  onSuccess={handleSuccess}
-                  onError={handleError}
-                  useOneTap={false}
-                  theme="filled_black"
-                  shape="rectangular"
-                  size="large"
-                  width="400"
-                  text="continue_with"
-                />
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() => triggerCustomLogin()}
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-3 px-4 py-3.5 border border-white/10 rounded-xl shadow-lg bg-[#121326] hover:bg-white/10 active:bg-white/20 text-sm font-semibold text-white transition-all duration-150 active:scale-[0.98] cursor-pointer"
+            >
+              <FcGoogle className="text-xl flex-shrink-0" />
+              <span>{buttonText}</span>
+            </button>
           </div>
         )}
       </div>
