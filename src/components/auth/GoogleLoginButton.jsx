@@ -74,7 +74,7 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
             <span>{buttonText}</span>
           </button>
         ) : (
-          <div className="w-full flex flex-col justify-center relative">
+          <div className="w-full flex flex-col justify-center items-center relative overflow-hidden rounded-xl">
             {loading && (
               <div className="absolute inset-0 bg-[#121326]/95 z-20 flex items-center justify-center rounded-xl border border-pink-500/30">
                 <span className="text-xs font-semibold text-[#ec4899] animate-pulse flex items-center gap-2">
@@ -83,27 +83,16 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
               </div>
             )}
             
-            {/* Native / Custom Styled Google Button */}
-            <button
-              type="button"
-              onClick={() => triggerCustomLogin()}
-              disabled={loading}
-              className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-white/10 rounded-xl shadow-md bg-[#121326] hover:bg-white/10 text-sm font-semibold text-white transition duration-150 ease-in-out cursor-pointer active:scale-[0.99]"
-            >
-              <FcGoogle className="text-xl flex-shrink-0" />
-              <span>{buttonText}</span>
-            </button>
-
-            {/* Standard Google Component (Hidden overlay for browser popup fallback) */}
-            <div className="hidden">
+            {/* Standard Google Component (Works seamlessly on Web & Native Android WebViews) */}
+            <div className="w-full flex justify-center py-1 bg-[#121326] border border-white/10 rounded-xl">
               <GoogleLogin
                 onSuccess={handleSuccess}
                 onError={handleError}
                 useOneTap={false}
-                theme="filled_blue"
-                shape="pill"
+                theme="filled_black"
+                shape="rectangular"
                 size="large"
-                width="100%"
+                width="340 font-semibold"
                 text="continue_with"
               />
             </div>
