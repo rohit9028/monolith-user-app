@@ -114,19 +114,19 @@ const SecurityPage = () => {
       <SettingsTabs />
 
       {/* Header Title */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-ink flex items-center gap-3">
-            <FiShield className="text-ink" /> Account & Security
+          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-white flex items-center gap-3">
+            <FiShield className="text-pink-500" /> Account & Security
           </h1>
-          <p className="text-muted text-sm mt-1">
+          <p className="text-slate-400 text-sm mt-1">
             Manage your password, login verification, active devices, and account status.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1.5 bg-paper border border-line text-ink text-xs font-semibold flex items-center gap-1.5">
-            <FiLock size={14} /> 256-Bit SSL Protected
+          <span className="px-3 py-1.5 bg-[#121326] border border-white/10 text-slate-300 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+            <FiLock size={14} className="text-pink-500" /> 256-Bit SSL Protected
           </span>
         </div>
       </div>
@@ -139,12 +139,12 @@ const SecurityPage = () => {
       />
 
       {/* Section 2: Change Password Card */}
-      <div className="bg-white border border-line p-6 shadow-sm space-y-6">
-        <div className="border-b border-line pb-4">
-          <h3 className="text-lg font-bold font-display text-ink tracking-tight flex items-center gap-2">
-            <FiKey className="text-ink" /> Change Account Password
+      <div className="bg-[#121326] border border-white/10 p-6 rounded-2xl shadow-xl space-y-6">
+        <div className="border-b border-white/10 pb-4">
+          <h3 className="text-lg font-bold font-display text-white tracking-tight flex items-center gap-2">
+            <FiKey className="text-pink-500" /> Change Account Password
           </h3>
-          <p className="text-xs text-muted mt-0.5">
+          <p className="text-xs text-slate-400 mt-0.5">
             Ensure your account is using a strong, unique password to prevent unauthorized access.
           </p>
         </div>
@@ -176,10 +176,10 @@ const SecurityPage = () => {
             {newPasswordVal && (
               <div className="space-y-1.5 pt-1">
                 <div className="flex justify-between items-center text-[11px] font-semibold">
-                  <span className="text-muted">Password Strength:</span>
-                  <span className="text-ink font-bold">{strength.label}</span>
+                  <span className="text-slate-400">Password Strength:</span>
+                  <span className="text-white font-bold">{strength.label}</span>
                 </div>
-                <div className="w-full h-1.5 bg-line overflow-hidden">
+                <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
                   <div
                     className={`h-full ${strength.color} transition-all duration-300`}
                     style={{ width: `${strength.score}%` }}
@@ -220,13 +220,13 @@ const SecurityPage = () => {
       <LoginHistoryTable history={loginHistory} />
 
       {/* Section 5: Account Management & Danger Zone */}
-      <div className="bg-paper border border-rose-200 p-6 space-y-4 shadow-sm">
+      <div className="bg-[#171833] border border-rose-500/30 p-6 rounded-2xl space-y-4 shadow-xl">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold font-display text-rose-700 flex items-center gap-2">
+            <h3 className="text-base font-bold font-display text-rose-400 flex items-center gap-2">
               <FiAlertOctagon /> Danger Zone — Account Management
             </h3>
-            <p className="text-xs text-muted mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Deactivate your profile temporarily or permanently delete your account and personal data.
             </p>
           </div>
@@ -234,7 +234,7 @@ const SecurityPage = () => {
           <button
             type="button"
             onClick={() => setIsDeleteModalOpen(true)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors shadow-sm"
+            className="flex items-center gap-1.5 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition-colors shadow-md"
           >
             Manage Account Status
           </button>

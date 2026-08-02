@@ -23,10 +23,10 @@ const SettingsTabs = () => {
             key={tab.to}
             to={tab.to}
             className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all border ${
+              `flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all rounded-xl border ${
                 isActive
-                  ? "bg-ink text-white border-ink shadow-md"
-                  : "bg-white border-line text-ink hover:bg-paper hover:border-ink/40"
+                  ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white border-pink-500 shadow-[0_0_15px_rgba(236,72,153,0.4)]"
+                  : "bg-[#121326] border-white/10 text-slate-300 hover:bg-white/10 hover:text-white hover:border-white/20"
               }`
             }
           >

@@ -49,27 +49,14 @@ const Footer = () => {
         <div className="lg:col-span-2 space-y-5">
           {/* Logo */}
           <Link to="/" className="text-2xl font-black font-display flex items-center gap-2.5">
-            {logoUrl ? (
-              <img
-                key={logoUrl}
-                src={logoUrl}
-                alt={name}
-                className="h-9 w-auto max-w-[160px] object-contain"
-              />
-            ) : (
-              <>
-                <span
-                  className="w-9 h-9 rounded-xl flex items-center justify-center text-base"
-                  style={{ background: "linear-gradient(135deg, #8b5cf6, #6d28d9)", boxShadow: "0 0 20px rgba(139,92,246,0.4)" }}
-                >
-                  🛍
-                </span>
-                <span style={{ color: "#f1f5f9" }}>
-                  {name}
-                  <span style={{ color: "#8b5cf6" }}>.</span>
-                </span>
-              </>
-            )}
+            <img
+              src={logoUrl || "/monolith-logo.jpg"}
+              alt={name}
+              className="h-9 w-9 object-cover rounded-xl border border-white/20 shadow-[0_0_15px_rgba(236,72,153,0.4)]"
+            />
+            <span className="text-xl font-black tracking-wider text-white font-display">
+              MONO<span className="text-[#ec4899]">LITH</span>
+            </span>
           </Link>
 
           <p className="text-sm max-w-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>

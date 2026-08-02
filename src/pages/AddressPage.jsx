@@ -115,7 +115,7 @@ const AddressPage = () => {
 
       {/* Filters & Search Toolbar */}
       {addresses.length > 0 && (
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white border border-line p-4 shadow-sm">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-[#121326] border border-white/10 p-4 rounded-2xl shadow-xl">
           {/* Search Box */}
           <div className="relative flex-1 max-w-md">
             <input
@@ -125,47 +125,47 @@ const AddressPage = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               className="input-field pl-9 pr-4 py-2"
             />
-            <FiSearch className="absolute left-3 top-3 text-muted" size={14} />
+            <FiSearch className="absolute left-3 top-3 text-slate-400" size={14} />
           </div>
 
           {/* Type Filter Tabs */}
-          <div className="flex items-center gap-1 bg-paper border border-line p-1 shrink-0 overflow-x-auto">
+          <div className="flex items-center gap-1 bg-[#171833] border border-white/10 p-1 rounded-xl shrink-0 overflow-x-auto">
             <button
               onClick={() => setSelectedType("all")}
-              className={`px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+              className={`px-3 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition-all ${
                 selectedType === "all"
-                  ? "bg-ink text-white"
-                  : "text-ink hover:bg-white"
+                  ? "bg-pink-600 text-white shadow-md"
+                  : "text-slate-300 hover:bg-white/10"
               }`}
             >
               All ({addresses.length})
             </button>
             <button
               onClick={() => setSelectedType("home")}
-              className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+              className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition-all ${
                 selectedType === "home"
-                  ? "bg-ink text-white"
-                  : "text-ink hover:bg-white"
+                  ? "bg-pink-600 text-white shadow-md"
+                  : "text-slate-300 hover:bg-white/10"
               }`}
             >
               <FiHome size={12} /> Home
             </button>
             <button
               onClick={() => setSelectedType("office")}
-              className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+              className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition-all ${
                 selectedType === "office"
-                  ? "bg-ink text-white"
-                  : "text-ink hover:bg-white"
+                  ? "bg-pink-600 text-white shadow-md"
+                  : "text-slate-300 hover:bg-white/10"
               }`}
             >
               <FiBriefcase size={12} /> Office
             </button>
             <button
               onClick={() => setSelectedType("other")}
-              className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+              className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition-all ${
                 selectedType === "other"
-                  ? "bg-ink text-white"
-                  : "text-ink hover:bg-white"
+                  ? "bg-pink-600 text-white shadow-md"
+                  : "text-slate-300 hover:bg-white/10"
               }`}
             >
               <FiFilter size={12} /> Other

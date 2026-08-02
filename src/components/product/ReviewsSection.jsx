@@ -140,11 +140,11 @@ const ReviewsSection = ({ product }) => {
   });
 
   return (
-    <section className="border-t border-line pt-12 mt-12 space-y-8">
+    <section className="border-t border-white/10 pt-12 mt-12 space-y-8">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-2xl font-bold font-display text-ink">Reviews & Feedback</h2>
-          <p className="text-sm text-muted">Hear what other customers say about this product</p>
+          <h2 className="text-2xl font-bold font-display text-white">Reviews & Feedback</h2>
+          <p className="text-sm text-slate-400">Hear what other customers say about this product</p>
         </div>
         {user ? (
           !showForm && (
@@ -153,8 +153,8 @@ const ReviewsSection = ({ product }) => {
             </Button>
           )
         ) : (
-          <p className="text-xs text-muted font-semibold uppercase tracking-wider">
-            Please <a href="/login" className="text-accent underline">Login</a> to write a review.
+          <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
+            Please <a href="/login" className="text-[#ec4899] underline">Login</a> to write a review.
           </p>
         )}
       </div>
@@ -166,18 +166,18 @@ const ReviewsSection = ({ product }) => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="bg-slate-50 border border-line p-5 overflow-hidden"
+            className="bg-[#121326] border border-white/10 p-5 rounded-2xl shadow-xl overflow-hidden"
           >
-            <div className="flex justify-between items-center pb-3 border-b border-line mb-4">
-              <h3 className="font-bold text-sm uppercase text-ink">Write Your Review</h3>
-              <button onClick={() => setShowForm(false)} className="p-1 hover:bg-gray-100 text-muted hover:text-ink">
+            <div className="flex justify-between items-center pb-3 border-b border-white/10 mb-4">
+              <h3 className="font-bold text-sm uppercase text-white">Write Your Review</h3>
+              <button onClick={() => setShowForm(false)} className="p-1 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg">
                 <FiX className="h-5 w-5" />
               </button>
             </div>
             
             <form onSubmit={handleReviewSubmit} className="space-y-4">
               <div className="flex items-center gap-4">
-                <span className="text-xs font-bold uppercase text-muted">Your Rating:</span>
+                <span className="text-xs font-bold uppercase text-slate-400">Your Rating:</span>
                 <div className="flex gap-1.5">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
@@ -185,7 +185,7 @@ const ReviewsSection = ({ product }) => {
                       type="button"
                       onClick={() => setFormRating(star)}
                       className={`text-xl transition-transform active:scale-95 ${
-                        star <= formRating ? "text-amber-400" : "text-slate-200"
+                        star <= formRating ? "text-amber-400" : "text-slate-600"
                       }`}
                     >
                       ★
@@ -203,9 +203,9 @@ const ReviewsSection = ({ product }) => {
               />
 
               <div className="space-y-1">
-                <label className="label-caps">Review Details</label>
+                <label className="label-caps text-slate-400">Review Details</label>
                 <textarea
-                  className="w-full px-3 py-2 bg-white border border-line text-sm focus:outline-none focus:border-ink h-28 resize-none"
+                  className="w-full px-3 py-2 bg-[#171833] border border-white/10 text-white rounded-xl text-sm focus:outline-none focus:border-pink-500 h-28 resize-none"
                   placeholder="What did you like or dislike? Write your review comment here..."
                   required
                   value={formComment}
@@ -264,27 +264,27 @@ const ReviewsSection = ({ product }) => {
 
       <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-10 items-start">
         {/* Sidebar scorecard */}
-        <div className="bg-white border border-line p-5 space-y-6">
+        <div className="bg-[#121326] border border-white/10 p-5 rounded-2xl shadow-xl space-y-6">
           <div>
-            <div className="text-4xl font-extrabold font-display text-ink">
+            <div className="text-4xl font-extrabold font-display text-white">
               {(product?.averageRating || 0).toFixed(1)}
             </div>
             <Rating value={product?.averageRating || 0} showCount={false} size={16} className="mt-1" />
-            <p className="text-xs text-muted mt-2">Based on {totalReviewsCount} customer review(s)</p>
+            <p className="text-xs text-slate-400 mt-2">Based on {totalReviewsCount} customer review(s)</p>
           </div>
 
-          <div className="space-y-2.5 pt-4 border-t border-line">
+          <div className="space-y-2.5 pt-4 border-t border-white/10">
             {distributionBars.map(({ star, count, percent }) => (
               <div
                 key={star}
-                className={`flex items-center gap-2 text-xs cursor-pointer transition-colors hover:text-ink ${
-                  ratingFilter === String(star) ? "text-ink font-bold" : "text-muted"
+                className={`flex items-center gap-2 text-xs cursor-pointer transition-colors hover:text-white ${
+                  ratingFilter === String(star) ? "text-white font-bold" : "text-slate-400"
                 }`}
                 onClick={() => setRatingFilter(ratingFilter === String(star) ? "" : String(star))}
               >
                 <span className="w-8 shrink-0">{star} ★</span>
-                <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden border border-line">
-                  <div className="h-full bg-slate-900" style={{ width: `${percent}%` }} />
+                <div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden border border-white/10">
+                  <div className="h-full bg-pink-500 rounded-full" style={{ width: `${percent}%` }} />
                 </div>
                 <span className="w-8 shrink-0 text-right text-[10px]">{count}</span>
               </div>
@@ -295,13 +295,13 @@ const ReviewsSection = ({ product }) => {
         {/* Content list block */}
         <div className="space-y-6">
           {/* Query Filter bar */}
-          <div className="flex flex-col sm:flex-row gap-3 bg-slate-50 border border-line p-3">
+          <div className="flex flex-col sm:flex-row gap-3 bg-[#121326] border border-white/10 p-3 rounded-2xl shadow-xl">
             <div className="relative flex-1">
-              <FiSearch className="absolute left-2.5 top-2 text-muted" />
+              <FiSearch className="absolute left-3 top-2.5 text-slate-400" />
               <input
                 type="text"
                 placeholder="Search reviews by keyword..."
-                className="w-full pl-8 pr-3 py-1 bg-white border border-line text-xs focus:outline-none focus:border-ink"
+                className="w-full pl-9 pr-3 py-1.5 bg-[#171833] border border-white/10 text-white rounded-xl text-xs focus:outline-none focus:border-pink-500"
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -311,7 +311,7 @@ const ReviewsSection = ({ product }) => {
             </div>
             <div className="flex gap-2 shrink-0">
               <select
-                className="px-2 py-1 bg-white border border-line text-xs focus:outline-none"
+                className="px-3 py-1.5 bg-[#171833] border border-white/10 text-white rounded-xl text-xs focus:outline-none focus:border-pink-500"
                 value={sortBy}
                 onChange={(e) => {
                   setSortBy(e.target.value);
@@ -319,7 +319,7 @@ const ReviewsSection = ({ product }) => {
                 }}
               >
                 {SORT_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
+                  <option key={opt.value} value={opt.value} className="bg-[#121326] text-white">
                     {opt.label}
                   </option>
                 ))}
@@ -346,23 +346,23 @@ const ReviewsSection = ({ product }) => {
                   <div className="flex justify-between items-start gap-4">
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-sm text-ink">{review.user?.name}</span>
+                        <span className="font-bold text-sm text-white">{review.user?.name}</span>
                         {review.isVerifiedPurchase && (
-                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                             <FiCheck size={10} /> Verified Purchase
                           </span>
                         )}
                       </div>
                       <Rating value={review.rating} showCount={false} className="mt-1" />
                     </div>
-                    <span className="text-[10px] text-muted font-semibold">
+                    <span className="text-[10px] text-slate-400 font-semibold">
                       {formatDate(review.createdAt)}
                     </span>
                   </div>
 
                   <div className="space-y-2">
-                    <h4 className="font-bold text-sm text-ink">{review.title}</h4>
-                    <p className="text-xs text-slate-700 leading-normal whitespace-pre-wrap">{review.comment}</p>
+                    <h4 className="font-bold text-sm text-white">{review.title}</h4>
+                    <p className="text-xs text-slate-300 leading-normal whitespace-pre-wrap">{review.comment}</p>
                   </div>
 
                   {/* Review images preview list */}
@@ -413,16 +413,16 @@ const ReviewsSection = ({ product }) => {
 
                   {/* Official Admin Responses list */}
                   {review.replies && review.replies.length > 0 && (
-                    <div className="bg-slate-50 border-l-2 border-slate-900 p-3 ml-4 mt-3 space-y-2.5">
+                    <div className="bg-[#171833] border-l-2 border-pink-500 rounded-r-xl p-3 ml-4 mt-3 space-y-2.5">
                       {review.replies.map((reply, repIdx) => (
                         <div key={repIdx} className="space-y-1 text-xs">
-                          <div className="flex justify-between items-center text-[10px] text-muted">
-                            <span className="font-bold flex items-center gap-1 text-ink">
-                              <FiCornerDownRight /> Official Store Response
+                          <div className="flex justify-between items-center text-[10px] text-slate-400">
+                            <span className="font-bold flex items-center gap-1 text-white">
+                              <FiCornerDownRight className="text-pink-500" /> Official Store Response
                             </span>
                             <span>{formatDate(reply.createdAt)}</span>
                           </div>
-                          <p className="text-slate-700 leading-normal pl-3">{reply.text}</p>
+                          <p className="text-slate-300 leading-normal pl-3">{reply.text}</p>
                         </div>
                       ))}
                     </div>
@@ -430,10 +430,10 @@ const ReviewsSection = ({ product }) => {
 
                   {/* Admin Reply Form */}
                   {isAdmin && replyingToId === review._id && (
-                    <div className="bg-slate-50 border border-line p-3 ml-4 mt-3 space-y-3">
-                      <h5 className="font-bold text-[10px] uppercase text-ink">Respond to review</h5>
+                    <div className="bg-[#171833] border border-white/10 rounded-xl p-3 ml-4 mt-3 space-y-3">
+                      <h5 className="font-bold text-[10px] uppercase text-white">Respond to review</h5>
                       <textarea
-                        className="w-full px-2.5 py-1.5 bg-white border border-line text-xs focus:outline-none focus:border-ink h-16 resize-none"
+                        className="w-full px-2.5 py-1.5 bg-[#121326] border border-white/10 text-white rounded-lg text-xs focus:outline-none focus:border-pink-500 h-16 resize-none"
                         placeholder="Write your official response here..."
                         value={replyText}
                         onChange={(e) => setReplyText(e.target.value)}

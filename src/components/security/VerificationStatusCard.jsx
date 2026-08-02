@@ -35,25 +35,25 @@ const VerificationStatusCard = ({ status, onSendCode, onVerifyCode }) => {
   };
 
   return (
-    <div className="bg-white border border-line p-6 shadow-sm space-y-5 font-sans">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-line pb-4">
+    <div className="bg-[#121326] border border-white/10 p-6 rounded-2xl shadow-xl space-y-5 font-sans">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-ink text-white">
+          <div className="p-3 bg-pink-500/20 text-pink-400 rounded-xl border border-pink-500/30">
             <FiMail size={20} />
           </div>
           <div>
-            <h3 className="text-base font-bold font-display text-ink">Email Verification Status</h3>
-            <p className="text-xs text-muted mt-0.5">{email}</p>
+            <h3 className="text-base font-bold font-display text-white">Email Verification Status</h3>
+            <p className="text-xs text-slate-400 mt-0.5">{email}</p>
           </div>
         </div>
 
         <div>
           {isVerified ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-xl text-xs font-semibold">
               <FiCheckCircle size={14} /> Verified Account
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/20 text-amber-400 border border-amber-500/40 rounded-xl text-xs font-semibold">
               <FiAlertCircle size={14} /> Unverified Email
             </span>
           )}
@@ -62,7 +62,7 @@ const VerificationStatusCard = ({ status, onSendCode, onVerifyCode }) => {
 
       {!isVerified && (
         <div className="space-y-4 pt-1">
-          <p className="text-xs text-ink leading-relaxed">
+          <p className="text-xs text-slate-300 leading-relaxed">
             Your email address is currently unverified. Verify your email to secure your account and receive order confirmation updates.
           </p>
 
@@ -77,7 +77,7 @@ const VerificationStatusCard = ({ status, onSendCode, onVerifyCode }) => {
               <span>{sending ? "Sending Code..." : "Send Verification OTP Code"}</span>
             </button>
           ) : (
-            <form onSubmit={handleVerifySubmit} className="space-y-3 p-4 bg-paper border border-line">
+            <form onSubmit={handleVerifySubmit} className="space-y-3 p-4 bg-[#171833] border border-white/10 rounded-xl">
               <label className="label-caps block">
                 Enter 6-Digit OTP Verification Code
               </label>

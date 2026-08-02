@@ -57,19 +57,15 @@ const Navbar = () => {
             </button>
 
             {/* Monolith Logo */}
-            <Link to="/" className="flex items-center gap-2 group">
-              {logoUrl ? (
-                <img src={logoUrl} alt="Monolith" className="h-8 w-auto object-contain" />
-              ) : (
-                <div className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 via-pink-500 to-rose-400 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.5)] group-hover:scale-105 transition-transform">
-                    <Zap className="w-5 h-5 text-white fill-white stroke-none" />
-                  </div>
-                  <span className="text-xl sm:text-2xl font-black tracking-tight font-display text-white">
-                    Mono<span className="text-[#ec4899]">lith</span>
-                  </span>
-                </div>
-              )}
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <img
+                src={logoUrl || "/monolith-logo.jpg"}
+                alt="Monolith"
+                className="h-9 w-9 object-cover rounded-xl shadow-[0_0_15px_rgba(236,72,153,0.5)] group-hover:scale-105 transition-transform border border-white/20"
+              />
+              <span className="text-xl sm:text-2xl font-black tracking-wider font-display text-white">
+                MONO<span className="text-[#ec4899]">LITH</span>
+              </span>
             </Link>
           </div>
 

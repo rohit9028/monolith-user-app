@@ -133,19 +133,19 @@ const ProfilePage = () => {
       <SettingsTabs />
 
       {/* Page Title & Badges */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-ink flex items-center gap-3">
-            <FiUserCheck className="text-ink" /> Profile Settings
+          <h1 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-white flex items-center gap-3">
+            <FiUserCheck className="text-pink-500" /> Profile Settings
           </h1>
-          <p className="text-muted text-sm mt-1">
+          <p className="text-slate-400 text-sm mt-1">
             Update your personal details, public info, and account avatar.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-paper border border-line text-ink text-xs font-semibold">
-            <FiShield size={14} /> Encrypted & Secure
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#121326] border border-white/10 text-slate-300 rounded-xl text-xs font-semibold shadow-sm">
+            <FiShield size={14} className="text-pink-500" /> Encrypted & Secure
           </span>
         </div>
       </div>
@@ -163,10 +163,10 @@ const ProfilePage = () => {
       <ProfileCard user={profile} />
 
       {/* Section 3: Editable Form */}
-      <div className="bg-white border border-line p-6 shadow-sm space-y-6">
-        <div className="border-b border-line pb-4 flex justify-between items-center">
-          <h2 className="text-lg font-bold font-display text-ink tracking-tight">Personal Information</h2>
-          <span className="text-xs text-muted">* Required fields</span>
+      <div className="bg-[#121326] border border-white/10 p-6 rounded-2xl shadow-xl space-y-6">
+        <div className="border-b border-white/10 pb-4 flex justify-between items-center">
+          <h2 className="text-lg font-bold font-display text-white tracking-tight">Personal Information</h2>
+          <span className="text-xs text-slate-400">* Required fields</span>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
