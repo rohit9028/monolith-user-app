@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
-import { GoogleLogin, useGoogleLogin } from "@react-oauth/google";
+import { useState } from "react";
+import { useGoogleLogin } from "@react-oauth/google";
 import { useNavigate, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useAuth } from "../../hooks/useAuth";
 import { FcGoogle } from "react-icons/fc";
-import { Capacitor } from "@capacitor/core";
 
 const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
   const { googleLogin } = useAuth();
@@ -44,45 +43,16 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
     }
   };
 
-  const handleError = () => {
+  const handleError = (errorResponse) => {
+    console.error("Google OAuth error:", errorResponse);
     toast.error("Google login cancelled or origin not authorized.");
   };
 
-  // Custom click trigger for Web Browsers
+  // Google OAuth Token Client (In-memory token flow — works seamlessly in both Web & Mobile App)
   const triggerCustomLogin = useGoogleLogin({
     onSuccess: handleSuccess,
     onError: handleError,
   });
-
-  // Listener for Google OAuth redirect callback (Mobile APK flow)
-  useEffect(() => {
-    const hash = window.location.hash || window.location.search;
-    if (hash && (hash.includes("id_token=") || hash.includes("access_token="))) {
-      const cleanHash = hash.startsWith("#") ? hash.substring(1) : hash.startsWith("?") ? hash.substring(1) : hash;
-      const params = new URLSearchParams(cleanHash);
-      const token = params.get("id_token") || params.get("access_token");
-      if (token) {
-        window.history.replaceState(null, "", window.location.pathname);
-        handleSuccess({ credential: token });
-      }
-    }
-  }, []);
-
-  const handleButtonClick = () => {
-    if (Capacitor.isNativePlatform()) {
-      // Direct full-page navigation for native WebView (never blocked by popup blocker)
-      const redirectUri = window.location.origin + window.location.pathname;
-      const nonce = Math.random().toString(36).substring(2);
-      const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(
-        clientId
-      )}&redirect_uri=${encodeURIComponent(
-        redirectUri
-      )}&response_type=id_token&scope=openid%20email%20profile&nonce=${nonce}`;
-      window.location.href = googleAuthUrl;
-    } else {
-      triggerCustomLogin();
-    }
-  };
 
   return (
     <div className="w-full my-4">
@@ -116,7 +86,7 @@ const GoogleLoginButton = ({ buttonText = "Continue with Google" }) => {
             
             <button
               type="button"
-              onClick={handleButtonClick}
+              onClick={() => triggerCustomLogin()}
               disabled={loading}
               className="w-full flex items-center justify-center gap-3 px-4 py-3.5 border border-white/10 rounded-xl shadow-lg bg-[#121326] hover:bg-white/10 active:bg-white/20 text-sm font-semibold text-white transition-all duration-150 active:scale-[0.98] cursor-pointer"
             >
